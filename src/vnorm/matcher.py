@@ -482,7 +482,7 @@ def _windows(
 ) -> list[tuple[Span, str]]:
     """Return all runs of unused tokens with their keys, longest run first.
 
-    Leaves out engine sizes and quantities. Joins two numbers only if they are short: "9 3".
+    Leaves out engine sizes and quantities. Joins two numbers only if short: "9 3", "5 20i".
     """
     barred = {
         i
@@ -499,7 +499,7 @@ def _windows(
             if any(i in barred for i in span) or any(
                 tokens[i][-1:].isdecimal()
                 and tokens[i + 1][:1].isdecimal()
-                and len(tokens[i] + tokens[i + 1]) > 3
+                and len(_digits(tokens[i] + tokens[i + 1])) > 3
                 for i in span[:-1]
             ):
                 continue

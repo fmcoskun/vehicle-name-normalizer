@@ -24,6 +24,7 @@ models:
   Isuzu: [D-Max, MU-X, N-Series, Novo, Turkuaz, Citibus, Visigo]
   Land Rover: [Defender, Discovery, Discovery Sport, Freelander, Range Rover, Range Rover Evoque, Range Rover Sport, Range Rover Velar]
   Mazda: [Mazda2, Mazda3, Mazda5, Mazda6]
+  Mitsubishi: [L200, L300, Canter, Pajero, Outlander, Lancer, Colt, ASX, Carisma]
   Mini: [Cooper, Clubman, Countryman, Paceman]
   Smart: [Fortwo, Forfour, Roadster]
   Tesla: [Cybertruck, Semi]

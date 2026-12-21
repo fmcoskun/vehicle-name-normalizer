@@ -116,14 +116,19 @@ Each reference row has a `source` column. See [`data/reference/SOURCES.md`](data
 
 ## Accuracy
 
-Measured on `data/samples/` (synthetic, hand-labelled):
+Measured on the 333 synthetic names in `data/samples/` with `vnorm evaluate`:
 
-| Metric | Value |
-|---|---|
-| Rows | _TBD_ |
-| Matched correctly | _TBD_ |
-| Matched incorrectly | _TBD_ |
-| Sent to review | _TBD_ |
+| Metric | Rows | Share |
+|---|---|---|
+| Rows | 333 | |
+| Matched correctly | 278 | 83.5% |
+| Matched incorrectly | 0 | 0.0% |
+| Sent to review | 31 | 9.3% |
+| Unmatched | 24 | 7.2% |
+
+A match counts as correct only if make, model, years and generation are all right, and as incorrect if the name should have gone to review. Of the unmatched rows, 21 are not vehicles and 3 are vehicles the tool did not recognize.
+
+Read these numbers as a best case. The names were labelled before the tool first ran on them, and that run gave 275 correct and 1 incorrect; three gaps it showed were then fixed. The names also come from the same author as the alias table, so real lists will do worse. Label a few hundred of your own names to know how much.
 
 The goal is fewer wrong matches, not fewer review rows: a name sent to review costs a minute, a wrong match costs a wrong part.
 
@@ -140,10 +145,10 @@ tests/          unit and end-to-end tests (no network)
 
 ## Roadmap
 
-- [ ] Core pipeline and CLI
-- [ ] Excel report
-- [ ] File sorting with dry run and undo log
-- [ ] Evaluation results in this README
+- [x] Core pipeline and CLI
+- [x] Excel report
+- [x] File sorting with dry run and undo log
+- [x] Evaluation results in this README
 - [ ] Streamlit demo
 - [ ] Turkish and Persian display names
 

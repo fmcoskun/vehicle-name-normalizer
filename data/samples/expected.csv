@@ -1,0 +1,334 @@
+id,make,model,year_from,year_to,generation,status
+1,Volkswagen,Golf,2014,2014,,matched
+2,Volkswagen,Golf,,,Mk7,matched
+3,Volkswagen,Golf,2015,2015,,matched
+4,Volkswagen,Golf,2013,2017,,matched
+5,Volkswagen,Golf,2012,2012,,review
+6,Volkswagen,Passat,2016,2016,B8,matched
+7,Volkswagen,Passat,2012,2012,,matched
+8,Volkswagen,Passat,2008,2008,,matched
+9,Volkswagen,Polo,2009,2014,,matched
+10,Volkswagen,Polo,2018,2018,,matched
+11,Volkswagen,Transporter,2010,2010,,matched
+12,Volkswagen,Transporter,2017,2017,,matched
+13,Volkswagen,Caddy,2011,2011,,matched
+14,Volkswagen,Tiguan,2019,2019,,matched
+15,Volkswagen,Tiguan,2021,2021,,matched
+16,Volkswagen,Jetta,2012,2012,,matched
+17,Volkswagen,T-Roc,2020,2020,,matched
+18,Volkswagen,T-Roc,2020,2020,,matched
+19,Volkswagen,Beetle,1969,1969,,review
+20,Volkswagen,Beetle,1969,1969,,matched
+21,Volkswagen,Crafter,2008,2016,,matched
+22,Volkswagen,Amarok,2014,2014,,matched
+23,Volkswagen,CC,2013,2013,,matched
+24,Volkswagen,Golf Plus,2008,2008,,matched
+25,Volkswagen,Golf,2014,2014,,review
+26,Volkswagen,Golf,,,,review
+27,Volkswagen,Passat,2011,2011,,review
+28,Ford,F-150,2018,2018,,matched
+29,Ford,F-150,2009,2009,,matched
+30,Ford,F-150,2015,2015,,matched
+31,Ford,Focus,2012,2012,Mk3,matched
+32,Ford,Focus,2009,2009,,matched
+33,Ford,Focus,2006,2006,,matched
+34,Ford,Focus,2005,2008,,matched
+35,Ford,Focus,2010,2010,,review
+36,Ford,Fiesta,2017,2017,,matched
+37,Ford,Mondeo,2008,2008,,matched
+38,Ford,Transit,2014,2014,,matched
+39,Ford,Transit Custom,2019,2019,,matched
+40,Ford,Transit Connect,2015,2015,,matched
+41,Ford,Tourneo Courier,2016,2016,,matched
+42,Ford,Tourneo Courier,2020,2020,,matched
+43,Ford,Ranger,2021,2021,,matched
+44,Ford,Ka,2010,2010,,matched
+45,Ford,Escape,2013,2013,,matched
+46,Ford,Kuga,2014,2014,,matched
+47,Ford,Puma,2022,2022,,matched
+48,Ford,C-Max,2012,2012,,matched
+49,Ford,C-Max,2006,2006,,matched
+50,Ford,Mustang,2016,2016,,matched
+51,Ford,Explorer,1998,1998,,matched
+52,Ford,Cargo,2014,2014,,matched
+53,Ford,Escape,2014,2014,,review
+54,Ford,,2015,2015,,review
+55,Toyota,Corolla,2016,2016,,matched
+56,Toyota,Corolla,2020,2020,E210,matched
+57,Toyota,Corolla,2009,2009,,matched
+58,Toyota,Corolla,2013,2013,,matched
+59,Toyota,Corolla,2013,2018,,matched
+60,Toyota,Corolla Verso,2006,2006,,matched
+61,Toyota,Corolla Cross,2023,2023,,matched
+62,Toyota,Yaris,2012,2012,,matched
+63,Toyota,Auris,2011,2011,,matched
+64,Toyota,C-HR,2018,2018,,matched
+65,Toyota,C-HR,2020,2020,,matched
+66,Toyota,Hilux,2017,2017,,matched
+67,Toyota,Hilux,2008,2008,,matched
+68,Toyota,RAV4,2015,2015,,matched
+69,Toyota,RAV4,2006,2012,,matched
+70,Toyota,Avensis,2009,2009,,matched
+71,Toyota,Land Cruiser Prado,2012,2012,,matched
+72,Toyota,Land Cruiser,2010,2010,,matched
+73,Toyota,Camry,2019,2019,,matched
+74,Toyota,Proace City,2021,2021,,matched
+75,Toyota,Corolla,2015,2015,,review
+76,Renault,Clio,2013,2013,,matched
+77,Renault,Clio,2015,2015,,matched
+78,Renault,Clio,2016,2016,,matched
+79,Renault,Clio,2004,2004,,matched
+80,Renault,Symbol,2008,2008,,matched
+81,Renault,Symbol,2014,2014,,matched
+82,Renault,Mégane,2006,2006,,matched
+83,Renault,Mégane,2017,2017,,matched
+84,Renault,Mégane,2011,2011,,matched
+85,Renault,Mégane,2010,2010,,matched
+86,Renault,Fluence,2012,2012,,matched
+87,Renault,Fluence,2010,2016,,matched
+88,Renault,Kangoo,2009,2009,,matched
+89,Renault,Kangoo,2005,2005,,matched
+90,Renault,Trafic,2016,2016,,matched
+91,Renault,Master,2018,2018,,matched
+92,Renault,Captur,2014,2014,,matched
+93,Renault,Kadjar,2017,2017,,matched
+94,Renault,Laguna,2008,2008,,matched
+95,Renault,12,1995,1995,,matched
+96,Renault,9,1992,1992,,matched
+97,Renault,19,1996,1996,,matched
+98,Renault,19,1998,1998,,matched
+99,Renault,Scénic,1999,1999,,review
+100,Renault,Taliant,2022,2022,,matched
+101,Renault,Austral,2023,2023,,matched
+102,Renault,Symbol,2010,2010,,review
+103,Renault,Clio,2011,2011,,matched
+104,Fiat,Egea,2019,2019,,matched
+105,Fiat,Egea,2022,2022,,matched
+106,Fiat,Egea,2017,2017,,matched
+107,Fiat,Doblò,2012,2012,,matched
+108,Fiat,Doblò,2008,2008,,matched
+109,Fiat,Linea,2010,2010,,matched
+110,Fiat,Linea,2012,2012,,matched
+111,Fiat,Fiorino,2014,2014,,matched
+112,Fiat,Punto,2007,2007,,matched
+113,Fiat,Grande Punto,2008,2008,,matched
+114,Fiat,500,2012,2012,,matched
+115,Fiat,500L,2015,2015,,matched
+116,Fiat,500X,2016,2016,,matched
+117,Fiat,Albea,2009,2009,,matched
+118,Fiat,Palio,2003,2003,,matched
+119,Fiat,Tempra,1997,1997,,matched
+120,Fiat,Uno,1994,1994,,matched
+121,Fiat,Ducato,2015,2015,,matched
+122,Fiat,Tipo,1996,1996,,matched
+123,Tofaş,Doğan,1994,1994,,review
+124,Fiat,Egea,2020,2020,,review
+125,Hyundai,i20,2015,2015,,matched
+126,Hyundai,i20,2012,2012,,matched
+127,Hyundai,i10,2011,2011,,matched
+128,Hyundai,i30,2013,2016,,matched
+129,Hyundai,Accent,2008,2008,,matched
+130,Hyundai,Accent Blue,2014,2014,,matched
+131,Hyundai,Accent,1999,1999,,matched
+132,Hyundai,Elantra,2017,2017,,matched
+133,Hyundai,Tucson,2019,2019,,matched
+134,Hyundai,Tucson,2016,2016,,matched
+135,Hyundai,Santa Fe,2010,2010,,matched
+136,Hyundai,Santa Fe,2007,2007,,matched
+137,Hyundai,Getz,2005,2005,,matched
+138,Hyundai,Bayon,2022,2022,,matched
+139,Hyundai,Kona,2021,2021,,matched
+140,Hyundai,Starex,2009,2009,,matched
+141,Hyundai,H 100,2010,2010,,matched
+142,Hyundai,ix35,2012,2012,,matched
+143,Hyundai,i20,2016,2016,,review
+144,Mercedes-Benz,C-Class,2015,2018,,matched
+145,Mercedes-Benz,C-Class,2010,2010,W204,matched
+146,Mercedes-Benz,C-Class,2017,2017,,matched
+147,Mercedes-Benz,E-Class,2013,2013,W212,matched
+148,Mercedes-Benz,E-Class,2018,2018,,matched
+149,Mercedes-Benz,E-Class,2004,2004,,matched
+150,Mercedes-Benz,A-Class,2014,2014,,matched
+151,Mercedes-Benz,CLA-Class,2016,2016,,matched
+152,Mercedes-Benz,Sprinter,2015,2015,,matched
+153,Mercedes-Benz,Sprinter,2007,2018,,matched
+154,Mercedes-Benz,Vito,2012,2012,,matched
+155,Mercedes-Benz,S-Class,2008,2008,,matched
+156,Mercedes-Benz,GLA-Class,2017,2017,,matched
+157,Mercedes-Benz,Actros,2012,2012,,matched
+158,Mercedes-Benz,C-Class,2001,2001,,matched
+159,Mercedes-Benz,E-Class,1992,1992,W124,matched
+160,Mercedes-Benz,M-Class,2006,2006,,matched
+161,Mercedes-Benz,G-Class,2019,2019,,matched
+162,Mercedes-Benz,,2014,2014,,review
+163,,,2016,2016,,review
+164,BMW,3 Series,2015,2015,,matched
+165,BMW,3 Series,2003,2003,E46,matched
+166,BMW,3 Series,2013,2013,F30,matched
+167,BMW,3 Series,2012,2012,,matched
+168,BMW,5 Series,2011,2011,,matched
+169,BMW,5 Series,2014,2014,,matched
+170,BMW,5 Series,2017,2017,,matched
+171,BMW,3 Series,2008,2008,E90,matched
+172,BMW,X5,2014,2014,,matched
+173,BMW,X3,2018,2018,,matched
+174,BMW,1 Series,2012,2012,,matched
+175,BMW,1 Series,2016,2016,,matched
+176,BMW,M3,2008,2008,,matched
+177,BMW,7 Series,2010,2010,,matched
+178,BMW,3 Series,1998,1998,,matched
+179,,,2015,2015,,review
+180,BMW,3 Series,2014,2014,,review
+181,Audi,A3,2015,2015,,matched
+182,Audi,A4,2010,2010,B8,matched
+183,Audi,A4,2013,2013,,matched
+184,Audi,A6,2014,2014,,matched
+185,Audi,A3,2017,2017,,matched
+186,Audi,Q5,2012,2012,,matched
+187,Audi,Q7,2016,2016,,matched
+188,Audi,80,1993,1993,,matched
+189,Audi,TT,2008,2008,,matched
+190,,,2012,2012,,review
+191,Audi,A4,2012,2012,,review
+192,Peugeot,206,2004,2004,,matched
+193,Peugeot,206,2005,2005,,matched
+194,Peugeot,307,2006,2006,,matched
+195,Peugeot,3008,2018,2018,,matched
+196,Peugeot,2008,2016,2016,,matched
+197,Peugeot,2008,,,,matched
+198,Peugeot,2008,2019,2019,,matched
+199,Peugeot,208,2008,2008,,matched
+200,Peugeot,301,2014,2014,,matched
+201,Peugeot,5008,2010,2016,,matched
+202,Peugeot,Partner,2012,2012,,matched
+203,Peugeot,Partner,2015,2015,,matched
+204,Peugeot,Bipper,2010,2010,,matched
+205,Peugeot,Boxer,2013,2013,,matched
+206,Peugeot,407,2007,2007,,matched
+207,Peugeot,Rifter,2020,2020,,matched
+208,,,2015,2015,,review
+209,Opel,Astra,2007,2007,,matched
+210,Opel,Astra,2012,2012,,matched
+211,Opel,Corsa,2015,2015,,matched
+212,Opel,Corsa,2008,2008,,matched
+213,Opel,Vectra,2005,2005,,matched
+214,Opel,Insignia,2010,2010,,matched
+215,Opel,Insignia,2014,2014,,matched
+216,Opel,Mokka,2015,2015,,matched
+217,Opel,Mokka,2018,2018,,matched
+218,Opel,Combo,2013,2013,,matched
+219,Opel,Zafira,2006,2006,,matched
+220,Opel,Meriva,2005,2005,,matched
+221,Opel,Crossland,2019,2019,,matched
+222,Opel,Vivaro,2016,2016,,matched
+223,Opel,Astra,2011,2011,,matched
+224,Opel,Corsa,2013,2013,,matched
+225,Honda,Civic,2016,2016,,matched
+226,Honda,Civic,2008,2008,,matched
+227,Honda,Civic,2012,2012,,matched
+228,Honda,CR-V,2014,2014,,matched
+229,Honda,CR-V,2009,2009,,matched
+230,Honda,City,2011,2011,,matched
+231,Honda,Jazz,2010,2010,,matched
+232,Honda,Accord,2009,2009,,matched
+233,Honda,HR-V,2018,2018,,matched
+234,Honda,Civic,2005,2005,,matched
+235,Chevrolet,Silverado 1500,2019,2019,,matched
+236,Chevrolet,Silverado 2500,2015,2015,,matched
+237,Chevrolet,Aveo,2008,2008,,matched
+238,Chevrolet,Cruze,2011,2011,,matched
+239,Chevrolet,Cruze,2012,2012,,matched
+240,Chevrolet,Captiva,2010,2010,,matched
+241,Chevrolet,Lacetti,2006,2006,,matched
+242,Chevrolet,Tahoe,2007,2014,,matched
+243,Chevrolet,Camaro,2017,2017,,matched
+244,Chevrolet,Spark,2011,2011,,matched
+245,Chevrolet,Malibu,2014,2014,,matched
+246,Kia,Sportage,2017,2017,,matched
+247,Kia,Ceed,2010,2010,,matched
+248,Kia,Ceed,2015,2015,,matched
+249,Kia,Rio,2012,2012,,matched
+250,Kia,Picanto,2018,2018,,matched
+251,Kia,Sorento,2006,2006,,matched
+252,Kia,Sorento,2011,2011,,matched
+253,Kia,Bongo,2013,2013,,matched
+254,Kia,Cerato,2009,2009,,matched
+255,Kia,Ceed,2014,2014,,matched
+256,Dacia,Duster,2014,2014,,matched
+257,Dacia,Duster,2019,2019,,matched
+258,Dacia,Sandero,2017,2017,,matched
+259,Dacia,Logan,2011,2011,,matched
+260,Dacia,Lodgy,2015,2015,,matched
+261,Dacia,Dokker,2016,2016,,matched
+262,Dacia,Duster,2018,2018,,matched
+263,,,2015,2015,,review
+264,Ram,1500,2019,2019,,matched
+265,Ram,1500,,,,review
+266,Dodge,Ram,2004,2004,,matched
+267,Ram,1500,2020,2020,,matched
+268,Dodge,Challenger,2016,2016,,matched
+269,Land Rover,Range Rover Sport,2014,2014,,matched
+270,Land Rover,Freelander,2010,2010,,matched
+271,Land Rover,Range Rover Evoque,2016,2016,,matched
+272,Rover,25,2003,2003,,matched
+273,Mini,Cooper,2012,2012,,matched
+274,Mini,Countryman,2018,2018,,matched
+275,Tofaş,Şahin,1995,1995,,matched
+276,Tofaş,Doğan,1997,1997,,matched
+277,Tofaş,Kartal,1993,1993,,matched
+278,SsangYong,Rexton,2008,2008,,matched
+279,SsangYong,Torres,2024,2024,,matched
+280,Seat,Leon,2015,2015,,matched
+281,Seat,Ibiza,2010,2010,,matched
+282,Cupra,Formentor,2022,2022,,matched
+283,Citroën,C4,2012,2012,,matched
+284,Citroën,C-Elysée,2015,2015,,matched
+285,Citroën,Berlingo,2010,2010,,matched
+286,Skoda,Octavia,2016,2016,,matched
+287,Skoda,Superb,2013,2013,,matched
+288,Nissan,Qashqai,2014,2014,,matched
+289,Nissan,Qashqai,2012,2012,,matched
+290,Nissan,Juke,2013,2013,,matched
+291,Volvo,S60,2012,2012,,matched
+292,Mazda,Mazda3,2010,2010,,matched
+293,Mitsubishi,L200,2016,2016,,matched
+294,Isuzu,D-Max,2018,2018,,matched
+295,Iveco,Daily,2013,2013,,matched
+296,Togg,T10X,2023,2023,,matched
+297,Suzuki,Vitara,2017,2017,,matched
+298,Smart,Fortwo,2009,2009,,matched
+299,MG,ZS EV,2022,2022,,matched
+300,Tesla,Model Y,2023,2023,,matched
+301,Jeep,Renegade,2016,2016,,matched
+302,Alfa Romeo,Giulietta,2012,2012,,matched
+303,Porsche,Cayenne,2011,2011,,matched
+304,Saab,9-3,2004,2004,,matched
+305,Haval,H6,2023,2023,,matched
+306,DS,7,2019,2019,,matched
+307,,,2012,2012,,review
+308,,,2013,2013,,review
+309,,,2010,2010,,review
+310,,,2011,2011,,review
+311,,,2010,2010,,review
+312,,,2012,2012,,review
+313,,,,,,unmatched
+314,,,,,,unmatched
+315,,,,,,unmatched
+316,,,,,,unmatched
+317,,,,,,unmatched
+318,,,2023,2023,,unmatched
+319,,,,,,unmatched
+320,,,,,,unmatched
+321,,,,,,unmatched
+322,,,,,,unmatched
+323,,,,,,unmatched
+324,,,,,,unmatched
+325,,,,,,unmatched
+326,,,,,,unmatched
+327,,,,,,unmatched
+328,,,,,,unmatched
+329,,,,,,unmatched
+330,,,2020,2020,,unmatched
+331,,,2019,2019,,unmatched
+332,,,,,,unmatched
+333,,,2015,2015,,unmatched

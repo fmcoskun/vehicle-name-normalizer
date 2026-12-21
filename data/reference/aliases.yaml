@@ -165,6 +165,7 @@ models:
     9-3: ["93"]
     9-5: ["95"]
   Land Rover:
+    Freelander: [freelander 2]
     Range Rover Evoque: [evoque]
     Range Rover Sport: [rr sport]
     Range Rover Velar: [velar]

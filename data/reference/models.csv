@@ -2924,7 +2924,6 @@ land-rover-discovery-series,land-rover,Discovery series,,,Wikidata,CC0
 land-rover-discovery-sport,land-rover,Discovery Sport,,,NHTSA vPIC; Wikidata,US government data; CC0
 land-rover-electric-defender,land-rover,Electric Defender,,,Wikidata,CC0
 land-rover-freelander,land-rover,Freelander,,,NHTSA vPIC; Wikidata,US government data; CC0
-land-rover-freelander-2,land-rover,Freelander 2,,,Wikidata,CC0
 land-rover-lr2,land-rover,LR2,,,NHTSA vPIC,US government data
 land-rover-lr3,land-rover,LR3,,,NHTSA vPIC,US government data
 land-rover-lr4,land-rover,LR4,,,NHTSA vPIC,US government data
@@ -4128,6 +4127,7 @@ mitsubishi-asx,mitsubishi,ASX,,,Wikidata,CC0
 mitsubishi-asx-vr-e,mitsubishi,ASX VR-e,,,Wikidata,CC0
 mitsubishi-attrage,mitsubishi,Attrage,,,Wikidata,CC0
 mitsubishi-bravo,mitsubishi,Bravo,,,Wikidata,CC0
+mitsubishi-canter,mitsubishi,Canter,,,manual,MIT
 mitsubishi-carisma,mitsubishi,Carisma,,,Wikidata,CC0
 mitsubishi-chariot,mitsubishi,Chariot,,,Wikidata,CC0
 mitsubishi-colt,mitsubishi,Colt,,,Wikidata,CC0
@@ -4169,6 +4169,8 @@ mitsubishi-hsr,mitsubishi,HSR,,,Wikidata,CC0
 mitsubishi-i-miev,mitsubishi,i-MiEV,,,NHTSA vPIC; Wikidata,US government data; CC0
 mitsubishi-jeep,mitsubishi,Jeep,,,Wikidata,CC0
 mitsubishi-l-series,mitsubishi,L Series,,,Wikidata,CC0
+mitsubishi-l200,mitsubishi,L200,,,manual,MIT
+mitsubishi-l300,mitsubishi,L300,,,manual,MIT
 mitsubishi-l300-wagon,mitsubishi,L300 wagon,,,Wikidata,CC0
 mitsubishi-lancer,mitsubishi,Lancer,,,NHTSA vPIC; Wikidata,US government data; CC0
 mitsubishi-lancer-evolution,mitsubishi,Lancer Evolution,,,NHTSA vPIC; Wikidata,US government data; CC0

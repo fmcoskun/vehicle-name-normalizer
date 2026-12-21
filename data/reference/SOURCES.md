@@ -42,7 +42,7 @@ Manual only: none.
 | Jaguar | 41 | 18 | 36 | 0 |
 | Lamborghini | 62 | 10 | 60 | 0 |
 | Lancia | 60 | 2 | 60 | 0 |
-| Land Rover | 17 | 12 | 10 | 0 |
+| Land Rover | 16 | 12 | 9 | 0 |
 | Lotus | 60 | 19 | 54 | 0 |
 | Maserati | 66 | 15 | 65 | 0 |
 | Mini | 10 | 8 | 5 | 0 |
@@ -72,7 +72,7 @@ Manual only: none.
 | Lexus | 33 | 18 | 33 | 0 |
 | Mazda | 102 | 28 | 96 | 0 |
 | MG | 22 | 0 | 15 | 7 |
-| Mitsubishi | 109 | 30 | 97 | 0 |
+| Mitsubishi | 112 | 30 | 97 | 3 |
 | Nissan | 191 | 43 | 180 | 0 |
 | Proton | 24 | 0 | 24 | 0 |
 | SsangYong | 15 | 0 | 15 | 0 |

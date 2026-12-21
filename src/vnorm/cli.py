@@ -8,6 +8,7 @@ import typer
 
 from vnorm import __version__
 from vnorm.config import Thresholds, load_thresholds
+from vnorm.evaluate import evaluate
 from vnorm.files import new_log_path, plan_sort, sort_files, undo_sort
 from vnorm.pipeline import Normalizer
 from vnorm.report import FORMATS, STATUSES, read_names, write_results
@@ -142,6 +143,43 @@ def undo(
         typer.echo(_printable(f"Skipped: {row.source}: {row.note}"), err=True)
     if skipped:
         raise typer.Exit(1)
+
+
+@app.command("evaluate")
+def evaluate_command(
+    names: Annotated[
+        Path, typer.Argument(metavar="NAMES", exists=True, dir_okay=False, help="CSV: id, name.")
+    ],
+    expected: Annotated[
+        Path,
+        typer.Argument(metavar="EXPECTED", exists=True, dir_okay=False, help="CSV with labels."),
+    ],
+    config: Annotated[Path, typer.Option(help="Settings file.")] = Path("vnorm.toml"),
+) -> None:
+    """Measure the accuracy against hand-labelled names."""
+    try:
+        result = evaluate(names, expected, Normalizer(thresholds=load_thresholds(config)))
+    except (ValueError, OSError) as error:
+        typer.echo(f"Error: {error}", err=True)
+        raise typer.Exit(1) from error
+
+    def line(label: str, count: int) -> str:
+        return f"{label:<22}{count:>5}  {count / max(result.rows, 1):6.1%}"
+
+    typer.echo(f"{'Rows':<22}{result.rows:>5}")
+    typer.echo(line("Matched correctly", result.correct))
+    typer.echo(line("Matched incorrectly", result.wrong))
+    typer.echo(line("Sent to review", result.review))
+    typer.echo(line("Unmatched", result.unmatched))
+    typer.echo(f"Precision of matched rows: {result.precision:.1%}")
+    typer.echo(f"Review rows with the right vehicle: {result.review_with_right_vehicle}")
+    typer.echo(f"Vehicles left unmatched: {result.missed}")
+    if result.wrong_matches:
+        typer.echo("\nWrong matches (make | model | from | to | generation | status):")
+    for wrong in result.wrong_matches:
+        typer.echo(f"{wrong.id}: {wrong.name}")
+        typer.echo(f"    expected {wrong.expected}")
+        typer.echo(f"    found    {wrong.found} ({wrong.confidence})")
 
 
 def _printable(text: str) -> str:
