@@ -1,0 +1,17 @@
+model_id,code,year_from,year_to,source
+bmw-3-series,E46,1997,2006,manual
+bmw-3-series,E90,2004,2013,manual
+bmw-3-series,F30,2011,2019,manual
+bmw-3-series,G20,2018,,manual
+bmw-5-series,E39,1995,2004,manual
+bmw-5-series,E60,2003,2010,manual
+bmw-5-series,F10,2009,2017,manual
+bmw-5-series,G30,2016,2023,manual
+mercedes-benz-c-class,W203,2000,2007,manual
+mercedes-benz-c-class,W204,2007,2014,manual
+mercedes-benz-c-class,W205,2014,2021,manual
+mercedes-benz-c-class,W206,2021,,manual
+mercedes-benz-e-class,W211,2002,2009,manual
+mercedes-benz-e-class,W212,2009,2016,manual
+mercedes-benz-e-class,W213,2016,2023,manual
+toyota-corolla,E210,2018,,manual
