@@ -59,6 +59,8 @@ vnorm evaluate data/samples/messy_names.csv data/samples/expected.csv
 
 The Excel report has four sheets: **Results**, **Review**, **Summary** and **Alias suggestions**.
 
+The full output also has the column `matched_alias`, and the Excel sheets start with `row`, the row number in the input file. Use `--format csv` or `--format json` (or an `--out` name ending in `.csv` / `.json`) for plain results. An existing file is only overwritten with `--force`.
+
 ## How it works
 
 ```text

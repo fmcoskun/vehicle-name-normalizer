@@ -15,6 +15,7 @@ MAX_WINDOW = 5  # longest name in tokens
 MIN_FUZZY_LENGTH = 4
 MAKE_CUTOFF = 80
 MODEL_CUTOFF = 82
+SUGGESTION_CUTOFF = 80
 
 # Points taken off 100.
 ALIAS_MAKE = 3
@@ -71,6 +72,15 @@ class Match:
     status: str
     reason: str
     matched_alias: str | None
+
+
+@dataclass(frozen=True)
+class Guess:
+    """The known name closest to an unknown word."""
+
+    make: str
+    model: str | None
+    similarity: int
 
 
 @dataclass(frozen=True)
@@ -136,6 +146,32 @@ class Matcher:
         if reading is None:
             return Match(None, None, 0, "unmatched", "no known make or model", None)
         return self._score(reading, tokens, extraction)
+
+    def suggest(self, word: str, make: str | None) -> Guess | None:
+        """Guess what an unknown word means: a make, or a model of the make if that is known."""
+        if not word.isalpha() or not self._may_be_typo([word], range(1), word):
+            return None
+        if word in self._makes:
+            return None
+        best: tuple[float, str, str | None] | None = None
+        found = process.extractOne(
+            word, self._makes.keys(), scorer=fuzz.ratio, score_cutoff=SUGGESTION_CUTOFF
+        )
+        if found:
+            best = (found[1], self._makes[found[0]][0], None)
+        for make_id, models in self._models.items():
+            if make is not None and self.reference.makes[make_id].name != make:
+                continue
+            found = process.extractOne(
+                word, models.keys(), scorer=fuzz.ratio, score_cutoff=SUGGESTION_CUTOFF
+            )
+            if found and (best is None or found[1] > best[0]):
+                best = (found[1], make_id, models[found[0]][0])
+        if best is None:
+            return None
+        similarity, make_id, model_id = best
+        model = self.reference.models[model_id].name if model_id else None
+        return Guess(self.reference.makes[make_id].name, model, round(similarity))
 
     # Reading
 
@@ -276,7 +312,8 @@ class Matcher:
         """Read a name without a make, such as "Golf 2014"."""
         for span, key in _windows(tokens, frozenset()):
             makes = self._makes_of_model.get(key)
-            if not makes or key in TRIM_WORDS or len(key) < 2:
+            is_joined_number = len(span) > 1 and key.isdecimal()
+            if not makes or key in TRIM_WORDS or len(key) < 2 or is_joined_number:
                 continue
             make_id = min(makes)
             model_id, alias = self._models[make_id][key]
