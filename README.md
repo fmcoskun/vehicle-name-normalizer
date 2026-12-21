@@ -72,7 +72,13 @@ input ─▶ clean ─▶ extract year / generation ─▶ match make ─▶ mat
 2. **Extract**: pull out years, year ranges and generation codes before matching, so they do not confuse it.
 3. **Match make**: exact alias first, then fuzzy match above a threshold.
 4. **Match model**: only among the models of the matched make, so "Golf" never matches a Ford.
-5. **Score**: combine match quality, ambiguity and missing parts into 0–100. Defaults: `≥ 90` matched, `70–89` review, `< 70` unmatched. Thresholds are configurable.
+5. **Score**: combine match quality, ambiguity and missing parts into 0–100. Defaults: `≥ 90` matched, `70–89` review, `< 70` unmatched. Thresholds can be changed in `vnorm.toml`:
+
+   ```toml
+   [thresholds]
+   matched = 90
+   review = 70
+   ```
 
 ## Reference data and licensing
 

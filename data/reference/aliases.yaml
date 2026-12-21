@@ -42,7 +42,7 @@ makes:
 models:
   Volkswagen:
     Golf: [golf 4, golf 5, golf 6, golf 7, golf 8]
-    Transporter: [transporter t4, transporter t5, transporter t6]
+    Transporter: [t4, t5, t6, transporter t4, transporter t5, transporter t6]
     Beetle: [bug, vosvos, kaplumbağa]
     Passat: [pasat]
     Tiguan: [tigan]
@@ -100,13 +100,13 @@ models:
     EQS SUV: [eqs-class suv]
     Sprinter: [sprınter]
   BMW:
-    1 Series: [1 serisi, 1er, 114i, 116i, 116d, 118i, 118d, 120i, 120d, 125i, 128i, 130i, 135i]
-    2 Series: [2 serisi, 2er, 216d, 218i, 218d, 220i, 220d, "228", 228i, 230i, 235i]
-    3 Series: [3 serisi, 3er, 316i, 316ti, 318i, 318ic, 320si, 325ic, 328ic, 318d, 318is, 318ti, 320i, 320d, 323i, 323ci, 323is, 323ic, "325", 325i, 325d, 325ci, 325e, 325es, 325is, 325ix, 325xi, 328i, 328d, 328is, 328ci, 328xi, 330i, 330d, 330e, 330ci, 330xi, "335", 335i, 335d, 335is, 335xi, 340i]
-    4 Series: [4 serisi, 4er, 418i, 418d, 420i, 420d, 428i, 430i, 435i, 440i]
-    5 Series: [5 serisi, 5er, 530ia, 540ia, 518i, 520i, 520d, 523i, 524td, 525i, 525d, 525ia, 525xi, 528i, 528e, 528ia, 528xi, 530i, 530d, 530e, 530xi, 533i, 535i, 535d, 535is, 535xi, 540i, 540d, 545i, 550i, 550e]
+    1 Series: [1 serisi, 1er, "116", "118", "120", 114i, 116i, 116d, 118i, 118d, 120i, 120d, 125i, 128i, 130i, 135i]
+    2 Series: [2 serisi, 2er, "218", "220", 216d, 218i, 218d, 220i, 220d, "228", 228i, 230i, 235i]
+    3 Series: [3 serisi, 3er, "316", "318", "320", "323", "330", 316i, 316ti, 318i, 318ic, 320si, 325ic, 328ic, 318d, 318is, 318ti, 320i, 320d, 323i, 323ci, 323is, 323ic, "325", 325i, 325d, 325ci, 325e, 325es, 325is, 325ix, 325xi, 328i, 328d, 328is, 328ci, 328xi, 330i, 330d, 330e, 330ci, 330xi, "335", 335i, 335d, 335is, 335xi, 340i]
+    4 Series: [4 serisi, 4er, "418", "420", 418i, 418d, 420i, 420d, 428i, 430i, 435i, 440i]
+    5 Series: [5 serisi, 5er, "518", "520", "525", "528", "530", "535", "540", 530ia, 540ia, 518i, 520i, 520d, 523i, 524td, 525i, 525d, 525ia, 525xi, 528i, 528e, 528ia, 528xi, 530i, 530d, 530e, 530xi, 533i, 535i, 535d, 535is, 535xi, 540i, 540d, 545i, 550i, 550e]
     6 Series: [6 serisi, 6er, 640xi, 650xi, 630i, 633csi, 635csi, 640i, 640d, 645ci, 645i, 650i]
-    7 Series: [7 serisi, 7er, "740", "750", 750e, 750xi, 728i, 730i, 730d, 730ld, 733i, 735i, 735il, 740i, 740d, 740e, 740il, 740li, 740ld, 745i, 745e, 745le, 745li, 750i, 750il, 750li, 750lxi, 760i, 760li]
+    7 Series: [7 serisi, 7er, "730", "735", "740", "750", 750e, 750xi, 728i, 730i, 730d, 730ld, 733i, 735i, 735il, 740i, 740d, 740e, 740il, 740li, 740ld, 745i, 745e, 745le, 745li, 750i, 750il, 750li, 750lxi, 760i, 760li]
     8 Series: [8 serisi, 8er, 840i, 840ci, 840d, 850i, 850ci, 850csi]
   Audi:
     A3: [a 3]

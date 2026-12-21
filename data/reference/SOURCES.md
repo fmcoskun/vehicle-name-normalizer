@@ -23,7 +23,7 @@ Manual only: none.
 | Fiat | 193 | 10 | 190 | 1 |
 | Hyundai | 119 | 38 | 107 | 4 |
 | Mercedes-Benz | 160 | 55 | 131 | 2 |
-| BMW | 115 | 44 | 95 | 0 |
+| BMW | 114 | 44 | 94 | 0 |
 | Audi | 102 | 56 | 88 | 0 |
 | Peugeot | 99 | 4 | 98 | 1 |
 | Opel | 73 | 5 | 70 | 0 |

@@ -9,6 +9,7 @@ MIN_YEAR = 1950
 
 # A number followed by one of these is a size, weight or power, not a year.
 _UNITS = frozenset({"cc", "ccm", "cm3", "kg", "km", "hp", "ps", "bg", "kw"})
+_MIN_CC = 600  # "Peugeot 206 CC" is a car, not an engine size
 
 _CHAIN = re.compile(r"\d+(?:-\d+)+")
 _DATE = re.compile(r"(?:19|20)\d\d-(?:0?[1-9]|1[0-2])-\d\d?|\d\d?-\d\d?-(?:19|20)\d\d")
@@ -45,6 +46,14 @@ def extract(text: str, codes: Collection[str] = (), max_year: int | None = None)
     return Extraction(year_from, year_to, generation, " ".join(tokens))
 
 
+def is_quantity(tokens: list[str], i: int) -> bool:
+    """Tell if token i is a number followed by a unit, such as "1600 cc" or "110 hp"."""
+    if i + 1 >= len(tokens) or tokens[i + 1] not in _UNITS or not tokens[i][-1:].isdecimal():
+        return False
+    is_volume = tokens[i + 1] in {"cc", "ccm"}
+    return not (is_volume and tokens[i].isdecimal() and int(tokens[i]) < _MIN_CC)
+
+
 def _take_generation(tokens: list[str], codes: Collection[str]) -> tuple[str | None, list[str]]:
     """Take the first code. Any further one stays in the text, as a sign of ambiguity."""
     known = {code.casefold(): code for code in codes}
@@ -63,11 +72,7 @@ def _take_years(tokens: list[str], max_year: int) -> tuple[Years | None, list[st
     # A full date in a file name says when the file was made, not the model year.
     tokens = [token for token in tokens if not _DATE.fullmatch(token)]
     tokens, model_index = _find_peugeot_2008(tokens, max_year)
-    usable = [
-        i
-        for i in range(len(tokens))
-        if i != model_index and not (i + 1 < len(tokens) and tokens[i + 1] in _UNITS)
-    ]
+    usable = [i for i in range(len(tokens)) if i != model_index and not is_quantity(tokens, i)]
     for i in usable:
         if found := _range_at(tokens, i, max_year):
             years, width, rest = found
