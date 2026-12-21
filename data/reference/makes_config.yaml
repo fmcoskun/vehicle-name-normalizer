@@ -1,0 +1,85 @@
+# Makes covered by the reference data.
+# tier 1: hand-checked aliases and generation codes, used in the evaluation sample.
+# tier 2: models built automatically from sources, basic aliases only.
+# Edit freely: add, remove or move makes between tiers, then rerun the fetch scripts.
+
+tier1:
+  - Volkswagen
+  - Ford
+  - Toyota
+  - Renault
+  - Fiat
+  - Hyundai
+  - Mercedes-Benz
+  - BMW
+  - Audi
+  - Peugeot
+  - Opel
+  - Honda
+  - Chevrolet
+  - Kia
+  - Dacia
+
+tier2:
+  # Europe
+  - Alfa Romeo
+  - Aston Martin
+  - Bentley
+  - Citroën
+  - Cupra
+  - DS
+  - Ferrari
+  - Iveco
+  - Jaguar
+  - Lamborghini
+  - Lancia
+  - Land Rover
+  - Lotus
+  - Maserati
+  - Mini
+  - Porsche
+  - Rolls-Royce
+  - Rover
+  - Saab
+  - Seat
+  - Skoda
+  - Smart
+  - Volvo
+  # Türkiye
+  - Togg
+  - Tofaş
+  - Karsan
+  - Otokar
+  - BMC
+  - Temsa
+  # Asia
+  - BYD
+  - Chery
+  - Daewoo
+  - Daihatsu
+  - Geely
+  - Great Wall
+  - Haval
+  - Infiniti
+  - Isuzu
+  - Lexus
+  - Mazda
+  - MG
+  - Mitsubishi
+  - Nissan
+  - Proton
+  - SsangYong   # renamed KGM in 2023: keep both as aliases
+  - Subaru
+  - Suzuki
+  - Tata
+  # North America
+  - Cadillac
+  - Chrysler
+  - Dodge
+  - GMC
+  - Jeep
+  - Lincoln
+  - Ram
+  - Tesla
+  # Other
+  - Lada

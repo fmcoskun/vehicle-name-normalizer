@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vnorm"
+version = "0.1.0"
+description = "Turn messy vehicle names into clean make / model / year records"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "openpyxl>=3.1",
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+    "rapidfuzz>=3.0",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.30"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+scripts = ["requests>=2.31"]
+
+[project.scripts]
+vnorm = "vnorm.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vnorm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "ANN"]
