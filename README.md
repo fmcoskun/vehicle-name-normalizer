@@ -61,6 +61,17 @@ The Excel report has four sheets: **Results**, **Review**, **Summary** and **Ali
 
 The full output also has the column `matched_alias`, and the Excel sheets start with `row`, the row number in the input file. Use `--format csv` or `--format json` (or an `--out` name ending in `.csv` / `.json`) for plain results. An existing file is only overwritten with `--force`.
 
+## Sorting files
+
+```bash
+vnorm sort-files ./templates --out ./sorted --dry-run   # show what would happen
+vnorm sort-files ./templates --out ./sorted             # copy
+vnorm sort-files ./templates --out ./sorted --move      # move
+vnorm undo ./sorted/sort_log.csv                        # move everything back
+```
+
+Files go to `Make/Model/`, unclear names to `_review/` and other files to `General/`. Only the file name counts, not the folder it is in. No file is ever overwritten: if a name is taken, the new file gets a number (`golf_2.pdf`). Every copy is compared with its original by SHA-256, and `sort_log.csv` lists what went where.
+
 ## How it works
 
 ```text
