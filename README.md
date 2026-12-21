@@ -84,6 +84,15 @@ input ─▶ clean ─▶ extract year / generation ─▶ match make ─▶ mat
 
 Coverage: about 70 makes across Europe, Türkiye, Asia and North America, including commercial vehicles, listed in [`makes_config.yaml`](data/reference/makes_config.yaml). Fifteen of them have hand-checked aliases and generation codes; the rest are built from the sources and improved over time.
 
+To rebuild the data after editing `makes_config.yaml`, `aliases.yaml` or `manual.yaml` (needs network; responses are cached in `cache/`):
+
+```bash
+pip install -e ".[scripts]"
+python scripts/fetch_vpic.py && python scripts/fetch_wikidata.py && python scripts/build_reference.py
+```
+
+A new make also needs its Wikidata id in `source_ids.yaml`.
+
 Each reference row has a `source` column. See [`data/reference/SOURCES.md`](data/reference/SOURCES.md). No data was copied from commercial vehicle databases.
 
 ## Accuracy

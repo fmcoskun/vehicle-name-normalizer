@@ -20,7 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 app = ["streamlit>=1.30"]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+dev = ["pytest>=8.0", "requests>=2.31", "ruff>=0.6"]
 scripts = ["requests>=2.31"]
 
 [project.scripts]
@@ -31,6 +31,7 @@ packages = ["src/vnorm"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
 
 [tool.ruff]
 line-length = 100

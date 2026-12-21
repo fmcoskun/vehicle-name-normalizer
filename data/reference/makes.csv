@@ -1,0 +1,73 @@
+make_id,name,source,license
+volkswagen,Volkswagen,NHTSA vPIC; Wikidata,US government data; CC0
+ford,Ford,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+toyota,Toyota,NHTSA vPIC; Wikidata,US government data; CC0
+renault,Renault,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+fiat,Fiat,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+hyundai,Hyundai,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+mercedes-benz,Mercedes-Benz,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+bmw,BMW,NHTSA vPIC; Wikidata,US government data; CC0
+audi,Audi,NHTSA vPIC; Wikidata,US government data; CC0
+peugeot,Peugeot,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+opel,Opel,NHTSA vPIC; Wikidata,US government data; CC0
+honda,Honda,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+chevrolet,Chevrolet,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+kia,Kia,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+dacia,Dacia,Wikidata,CC0
+alfa-romeo,Alfa Romeo,NHTSA vPIC; Wikidata,US government data; CC0
+aston-martin,Aston Martin,NHTSA vPIC; Wikidata,US government data; CC0
+bentley,Bentley,NHTSA vPIC; Wikidata,US government data; CC0
+citroen,Citroën,Wikidata,CC0
+cupra,Cupra,Wikidata; manual,CC0; MIT
+ds,DS,Wikidata; manual,CC0; MIT
+ferrari,Ferrari,NHTSA vPIC; Wikidata,US government data; CC0
+iveco,Iveco,Wikidata,CC0
+jaguar,Jaguar,NHTSA vPIC; Wikidata,US government data; CC0
+lamborghini,Lamborghini,NHTSA vPIC; Wikidata,US government data; CC0
+lancia,Lancia,NHTSA vPIC; Wikidata,US government data; CC0
+land-rover,Land Rover,NHTSA vPIC; Wikidata,US government data; CC0
+lotus,Lotus,NHTSA vPIC; Wikidata,US government data; CC0
+maserati,Maserati,NHTSA vPIC; Wikidata,US government data; CC0
+mini,Mini,NHTSA vPIC; Wikidata,US government data; CC0
+porsche,Porsche,NHTSA vPIC; Wikidata,US government data; CC0
+rolls-royce,Rolls-Royce,NHTSA vPIC; Wikidata,US government data; CC0
+rover,Rover,Wikidata; manual,CC0; MIT
+saab,Saab,NHTSA vPIC; Wikidata,US government data; CC0
+seat,Seat,Wikidata,CC0
+skoda,Skoda,Wikidata,CC0
+smart,Smart,NHTSA vPIC; Wikidata,US government data; CC0
+volvo,Volvo,NHTSA vPIC; Wikidata,US government data; CC0
+togg,Togg,Wikidata,CC0
+tofas,Tofaş,Wikidata; manual,CC0; MIT
+karsan,Karsan,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+otokar,Otokar,Wikidata; manual,CC0; MIT
+bmc,BMC,Wikidata; manual,CC0; MIT
+temsa,Temsa,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+byd,BYD,NHTSA vPIC; Wikidata,US government data; CC0
+chery,Chery,Wikidata; manual,CC0; MIT
+daewoo,Daewoo,NHTSA vPIC; Wikidata,US government data; CC0
+daihatsu,Daihatsu,NHTSA vPIC; Wikidata,US government data; CC0
+geely,Geely,Wikidata; manual,CC0; MIT
+great-wall,Great Wall,Wikidata; manual,CC0; MIT
+haval,Haval,Wikidata; manual,CC0; MIT
+infiniti,Infiniti,NHTSA vPIC; Wikidata,US government data; CC0
+isuzu,Isuzu,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
+lexus,Lexus,NHTSA vPIC; Wikidata,US government data; CC0
+mazda,Mazda,NHTSA vPIC; Wikidata,US government data; CC0
+mg,MG,Wikidata; manual,CC0; MIT
+mitsubishi,Mitsubishi,NHTSA vPIC; Wikidata,US government data; CC0
+nissan,Nissan,NHTSA vPIC; Wikidata,US government data; CC0
+proton,Proton,Wikidata,CC0
+ssangyong,SsangYong,Wikidata,CC0
+subaru,Subaru,NHTSA vPIC; Wikidata,US government data; CC0
+suzuki,Suzuki,NHTSA vPIC; Wikidata,US government data; CC0
+tata,Tata,Wikidata; manual,CC0; MIT
+cadillac,Cadillac,NHTSA vPIC; Wikidata,US government data; CC0
+chrysler,Chrysler,NHTSA vPIC; Wikidata,US government data; CC0
+dodge,Dodge,NHTSA vPIC; Wikidata,US government data; CC0
+gmc,GMC,NHTSA vPIC; Wikidata,US government data; CC0
+jeep,Jeep,NHTSA vPIC; Wikidata,US government data; CC0
+lincoln,Lincoln,NHTSA vPIC; Wikidata,US government data; CC0
+ram,Ram,NHTSA vPIC; Wikidata,US government data; CC0
+tesla,Tesla,NHTSA vPIC; Wikidata,US government data; CC0
+lada,Lada,Wikidata,CC0
