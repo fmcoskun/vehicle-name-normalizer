@@ -17,12 +17,15 @@ _PUNCTUATION = str.maketrans(
 _LETTERS = str.maketrans({"ı": "i", "ø": "o", "ł": "l", "đ": "d", "æ": "ae", "œ": "oe"})
 
 _WHITESPACE = re.compile(r"\s+")
-_SPACED_YEAR_RANGE = re.compile(r"\b((?:19|20)\d\d)\s*-\s*((?:19|20)\d\d)\b")
+_SPACED_YEAR_RANGE = re.compile(r"\b((?:19|20)?\d\d)\s*-\s*((?:19|20)?\d\d)\b")
+# A year with a trailing hyphen or plus and no end year, "14-" or "2014+", is open-ended.
+_OPEN_YEAR = re.compile(r"(?<![\w.'+-])(\d\d|\d{4})\s*[-+](?!\s*[-+]?\s*\d\d)")
 
-# Separators that carry meaning: "2015-2018", "15-18", "9-3" and "1.6".
+# Separators that carry meaning: "2015-2018", "15-18", "9-3", "1.6" and "2014+".
 _NUMBER_CHAIN = r"(?<![^\W_])\d+(?:-\d+)+(?![^\W_])"
 _DECIMAL_POINT = r"(?<=\d)(?<!\d\d)\.(?=\d(?!\d))"
-_SEPARATOR = re.compile(rf"({_NUMBER_CHAIN}|{_DECIMAL_POINT})|[^\w\s']|_")
+_OPEN_END = r"(?<![^\W_])(?:\d\d|\d{4})\+(?= |$)"
+_SEPARATOR = re.compile(rf"({_NUMBER_CHAIN}|{_DECIMAL_POINT}|{_OPEN_END})|[^\w\s']|_")
 _NON_ALPHANUMERIC = re.compile(r"[\W_]+")
 
 
@@ -59,12 +62,14 @@ def normalize_text(value: str) -> str:
     """Return the form used for matching.
 
     Separators become spaces, except hyphens between numbers and decimal points,
-    which year and engine-size extraction needs. Apostrophes stay for "'19".
+    which year and engine-size extraction needs. Apostrophes stay for "'19", and an
+    open-ended year becomes "2014+".
     """
     # NFKD can yield new capitals and casefold new accents, so strip on both sides.
     text = strip_accents(value.translate(_PUNCTUATION)).casefold()
     text = strip_accents(text)
     text = _SPACED_YEAR_RANGE.sub(r"\1-\2", text)
+    text = _OPEN_YEAR.sub(r"\1+ ", text)
     text = _SEPARATOR.sub(lambda match: match.group(1) or " ", text)
     return collapse_whitespace(text)
 

@@ -61,6 +61,8 @@ def run(raw: str, matcher: Matcher = MATCHER) -> Match:
         ("Mini Cooper 2014", "Mini", "Cooper"),
         ("KGM Torres 2023", "SsangYong", "Torres"),
         ("Tofaş Doğan 1995", "Tofaş", "Doğan"),
+        ("AKİA OTOBÜS ULTRA 2016", "Akia", "Ultra"),
+        ("Otokar Sultan midibüs 2010", "Otokar", "Sultan"),
         ("Haval H6 2021", "Haval", "H6"),
         ("Great Wall Haval H6 2016", "Haval", "H6"),
         ("Citroën DS 1970", "Citroën", "DS"),

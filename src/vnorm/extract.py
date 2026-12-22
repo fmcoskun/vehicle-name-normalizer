@@ -16,11 +16,13 @@ _DATE = re.compile(r"(?:19|20)\d\d-(?:0?[1-9]|1[0-2])-\d\d?|\d\d?-\d\d?-(?:19|20
 _SHORT_YEAR = re.compile(r"(.*[^\d'])?'(\d\d)")
 _MK = re.compile(r"mk(\d{1,2}(?:\.5)?)")
 _MK_NUMBER = re.compile(r"\d{1,2}(?:\.5)?")
+_OPEN_YEAR = re.compile(r"(\d\d|\d{4})\+")  # "14-" and "2014+" after cleaning
+_LATER = ("sonrasi",)  # "2014 sonrası" and "2014 ve sonrası"
 
 # Peugeot 2008 is the one common model name that is also a plausible year.
 _PEUGEOT_MODEL = re.compile(r"[1-9]0{1,2}\d")
 
-Years = tuple[int, int]
+Years = tuple[int, int | None]
 
 
 @dataclass(frozen=True)
@@ -28,7 +30,7 @@ class Extraction:
     """Years and generation found in a name, and the text left for matching."""
 
     year_from: int | None
-    year_to: int | None
+    year_to: int | None  # None with a year_from: open-ended, "2014-"
     generation: str | None
     text: str
 
@@ -68,20 +70,35 @@ def _take_generation(tokens: list[str], codes: Collection[str]) -> tuple[str | N
 
 
 def _take_years(tokens: list[str], max_year: int) -> tuple[Years | None, list[str]]:
-    """Take a range if there is one, otherwise the last single year."""
+    """Take a range if there is one, then an open-ended year, then the last single year."""
     # A full date in a file name says when the file was made, not the model year.
-    tokens = [token for token in tokens if not _DATE.fullmatch(token)]
+    tokens = _mark_open_years([token for token in tokens if not _DATE.fullmatch(token)])
     tokens, model_index = _find_peugeot_2008(tokens, max_year)
     usable = [i for i in range(len(tokens)) if i != model_index and not is_quantity(tokens, i)]
     for i in usable:
         if found := _range_at(tokens, i, max_year):
             years, width, rest = found
             return years, tokens[:i] + rest + tokens[i + width :]
+    for i in usable:
+        if (match := _OPEN_YEAR.fullmatch(tokens[i])) and (year := _parse_year(match[1], max_year)):
+            return (year, None), tokens[:i] + tokens[i + 1 :]
     for i in reversed(usable):
         if single := _single_year(tokens[i], max_year):
             year, rest = single
             return (year, year), tokens[:i] + rest + tokens[i + 1 :]
     return None, tokens
+
+
+def _mark_open_years(tokens: list[str]) -> list[str]:
+    """Turn "2014 sonrasi" and "2014 ve sonrasi" into "2014+"."""
+    marked: list[str] = []
+    for token in tokens:
+        before = marked[:-1] if marked[-1:] == ["ve"] else marked
+        if token in _LATER and before and before[-1].isdecimal():
+            marked = [*before[:-1], before[-1] + "+"]
+        else:
+            marked.append(token)
+    return marked
 
 
 def _range_at(tokens: list[str], i: int, max_year: int) -> tuple[Years, int, list[str]] | None:

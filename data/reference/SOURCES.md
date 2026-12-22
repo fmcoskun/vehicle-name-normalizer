@@ -12,7 +12,7 @@ A model found in both sources lists both. Years come from Wikidata and are often
 
 ## Models per make
 
-Manual only: none.
+Manual only: Akia.
 
 | Make | Models | NHTSA vPIC | Wikidata | Manual |
 |---|---:|---:|---:|---:|
@@ -60,6 +60,7 @@ Manual only: none.
 | Otokar | 10 | 0 | 5 | 5 |
 | BMC | 10 | 0 | 3 | 7 |
 | Temsa | 14 | 3 | 7 | 5 |
+| Akia | 1 | 0 | 0 | 1 |
 | BYD | 85 | 21 | 67 | 0 |
 | Chery | 43 | 0 | 40 | 3 |
 | Daewoo | 7 | 5 | 2 | 0 |

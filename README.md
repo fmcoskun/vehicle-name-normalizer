@@ -24,7 +24,7 @@ It comes from day-to-day work: I manage IT for an automotive glass dealer, where
 ## Features
 
 - **Make and model matching** with an editable alias table (`Chevy → Chevrolet`, `F 150 → F-150`) and fuzzy matching for typos
-- **Year and generation extraction**: `2019`, `'19`, `2015-2018`, `Mk7`, `E210`, `W205`; engine sizes like `1.6` are not mistaken for years
+- **Year and generation extraction**: `2019`, `'19`, `2015-2018`, `14 - 18`, open-ended `2014-` and `2014+` (year_to left empty), `Mk7`, `E210`, `W205`; engine sizes like `1.6` are not mistaken for years
 - **Confidence score and status** for every row: `matched`, `review` or `unmatched`, each with a short reason
 - **Excel report**: results, review list, summary and suggested new aliases on separate sheets
 - **Works on file names too**: sort thousands of files into `Make/Model` folders, with a dry run first and an undo log

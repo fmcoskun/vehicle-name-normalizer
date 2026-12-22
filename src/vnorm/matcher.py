@@ -51,6 +51,7 @@ TRIM_WORDS = frozenset(
 # Words that say nothing against a match: engines, gearboxes, glass parts, file name endings.
 NEUTRAL_WORDS = TRIM_WORDS | frozenset(
     """arka cam door front glass kapi left on rear right sag sol window windscreen windshield yan
+    bus kamyon kamyonet midibus minibus otobus
     automatic benzin bluehdi cdi cdti cng crdi csv dci diesel dizel doc docx dsg ecoboost fsi
     gdi hdi jpeg jpg jtd kasa lpg manual model multijet otomatik pdf petrol png puretech tce tdci
     tdi tfsi tsi vti vtec xdrive xls xlsx""".split()
