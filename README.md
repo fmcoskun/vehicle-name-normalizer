@@ -49,6 +49,19 @@ vnorm sort-files ./templates --out ./sorted --dry-run
 vnorm evaluate data/samples/messy_names.csv data/samples/expected.csv
 ```
 
+## Demo
+
+![Demo: the sample list in the Streamlit app, filtered to the review rows](docs/demo.gif)
+
+A small web page for people who do not use the command line: upload a CSV or Excel file, choose the column, check the results by status and download the same Excel report the CLI writes. It runs on your own computer, and the list is not sent anywhere.
+
+```bash
+pip install -e ".[app]"
+streamlit run app/streamlit_app.py
+```
+
+The recording uses the synthetic sample list only.
+
 ## Output
 
 | input | make | model | year_from | year_to | generation | confidence | status | reason |
@@ -149,7 +162,7 @@ tests/          unit and end-to-end tests (no network)
 - [x] Excel report
 - [x] File sorting with dry run and undo log
 - [x] Evaluation results in this README
-- [ ] Streamlit demo
+- [x] Streamlit demo
 - [ ] Turkish and Persian display names
 
 ## License

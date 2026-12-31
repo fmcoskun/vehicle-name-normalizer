@@ -29,8 +29,8 @@ _HEADER_FILL = PatternFill("solid", fgColor="DDE6F0")
 Row = Sequence[object]
 
 
-def read_names(path: Path, column: str) -> list[str]:
-    """Read one column of a CSV or Excel file as text."""
+def read_table(path: Path) -> pd.DataFrame:
+    """Read a CSV or Excel file as text, with trimmed column names."""
     if path.suffix.lower() in (".xlsx", ".xlsm"):
         table = pd.read_excel(path, dtype=str, keep_default_na=False)
     elif path.suffix.lower() in (".csv", ".tsv", ".txt"):
@@ -38,10 +38,20 @@ def read_names(path: Path, column: str) -> list[str]:
     else:
         raise ValueError(f"cannot read {path.name}: use a .csv or .xlsx file")
     table.columns = [str(name).strip() for name in table.columns]
+    return table
+
+
+def read_names(path: Path, column: str) -> list[str]:
+    """Read one column of a CSV or Excel file as text."""
+    return names_in(read_table(path), column, path.name)
+
+
+def names_in(table: pd.DataFrame, column: str, file_name: str) -> list[str]:
+    """The values of one column of a table from read_table, as text."""
     if column not in table.columns:
-        raise ValueError(f"no column {column!r} in {path.name}; it has: {', '.join(table.columns)}")
+        raise ValueError(f"no column {column!r} in {file_name}; it has: {', '.join(table.columns)}")
     if list(table.columns).count(column) > 1:
-        raise ValueError(f"{path.name} has more than one column {column!r}")
+        raise ValueError(f"{file_name} has more than one column {column!r}")
     return table[column].fillna("").astype(str).tolist()
 
 
