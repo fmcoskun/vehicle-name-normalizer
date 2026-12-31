@@ -16,6 +16,8 @@ _DATE = re.compile(r"(?:19|20)\d\d-(?:0?[1-9]|1[0-2])-\d\d?|\d\d?-\d\d?-(?:19|20
 _SHORT_YEAR = re.compile(r"(.*[^\d'])?'(\d\d)")
 _MK = re.compile(r"mk(\d{1,2}(?:\.5)?)")
 _MK_NUMBER = re.compile(r"\d{1,2}(?:\.5)?")
+_ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6, "vii": 7, "viii": 8}
+_CODE_LETTERS = re.compile(r"[a-z]{1,2}")  # "W-220" and "R 50" arrive as "w 220", "r 50"
 _OPEN_YEAR = re.compile(r"(\d\d|\d{4})\+")  # "14-" and "2014+" after cleaning
 _LATER = ("sonrasi",)  # "2014 sonrası" and "2014 ve sonrası"
 
@@ -60,12 +62,17 @@ def _take_generation(tokens: list[str], codes: Collection[str]) -> tuple[str | N
     """Take the first code. Any further one stays in the text, as a sign of ambiguity."""
     known = {code.casefold(): code for code in codes}
     for i, token in enumerate(tokens):
+        following = tokens[i + 1] if i + 1 < len(tokens) else ""
         if token in known:
             return known[token], tokens[:i] + tokens[i + 1 :]
+        if _CODE_LETTERS.fullmatch(token) and following.isdecimal() and token + following in known:
+            return known[token + following], tokens[:i] + tokens[i + 2 :]
         if match := _MK.fullmatch(token):
             return f"Mk{match[1]}", tokens[:i] + tokens[i + 1 :]
-        if token == "mk" and i + 1 < len(tokens) and _MK_NUMBER.fullmatch(tokens[i + 1]):
-            return f"Mk{tokens[i + 1]}", tokens[:i] + tokens[i + 2 :]
+        if token == "mk" and _MK_NUMBER.fullmatch(following):
+            return f"Mk{following}", tokens[:i] + tokens[i + 2 :]
+        if token == "mk" and following in _ROMAN:
+            return f"Mk{_ROMAN[following]}", tokens[:i] + tokens[i + 2 :]
     return None, tokens
 
 

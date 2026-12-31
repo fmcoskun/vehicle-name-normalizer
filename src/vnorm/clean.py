@@ -21,11 +21,13 @@ _SPACED_YEAR_RANGE = re.compile(r"\b((?:19|20)?\d\d)\s*-\s*((?:19|20)?\d\d)\b")
 # A year with a trailing hyphen or plus and no end year, "14-" or "2014+", is open-ended.
 _OPEN_YEAR = re.compile(r"(?<![\w.'+-])(\d\d|\d{4})\s*[-+](?!\s*[-+]?\s*\d\d)")
 
-# Separators that carry meaning: "2015-2018", "15-18", "9-3", "1.6" and "2014+".
+# Separators that carry meaning: "2015-2018", "15-18", "9-3", "1.6", "2014+" and "RN-80-85".
 _NUMBER_CHAIN = r"(?<![^\W_])\d+(?:-\d+)+(?![^\W_])"
 _DECIMAL_POINT = r"(?<=\d)(?<!\d\d)\.(?=\d(?!\d))"
 _OPEN_END = r"(?<![^\W_])(?:\d\d|\d{4})\+(?= |$)"
-_SEPARATOR = re.compile(rf"({_NUMBER_CHAIN}|{_DECIMAL_POINT}|{_OPEN_END})|[^\w\s']|_")
+# A chassis or part code such as "RN-80-85" is kept whole, so its numbers are not years.
+_CODE_CHAIN = r"(?<![^\W_])[^\W\d_]{1,3}-\d+(?:-\d+)+(?![^\W_])"
+_SEPARATOR = re.compile(rf"({_CODE_CHAIN}|{_NUMBER_CHAIN}|{_DECIMAL_POINT}|{_OPEN_END})|[^\w\s']|_")
 _NON_ALPHANUMERIC = re.compile(r"[\W_]+")
 
 

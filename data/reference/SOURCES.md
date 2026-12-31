@@ -34,7 +34,7 @@ Manual only: Akia.
 | Alfa Romeo | 117 | 9 | 114 | 0 |
 | Aston Martin | 45 | 18 | 45 | 0 |
 | Bentley | 35 | 11 | 32 | 0 |
-| Citroën | 98 | 0 | 98 | 0 |
+| Citroën | 99 | 0 | 98 | 1 |
 | Cupra | 6 | 0 | 3 | 3 |
 | DS | 11 | 0 | 9 | 2 |
 | Ferrari | 158 | 65 | 122 | 0 |
@@ -74,7 +74,7 @@ Manual only: Akia.
 | Mazda | 102 | 28 | 96 | 0 |
 | MG | 22 | 0 | 15 | 7 |
 | Mitsubishi | 112 | 30 | 97 | 3 |
-| Nissan | 191 | 43 | 180 | 0 |
+| Nissan | 192 | 43 | 180 | 1 |
 | Proton | 24 | 0 | 24 | 0 |
 | SsangYong | 15 | 0 | 15 | 0 |
 | Subaru | 59 | 26 | 47 | 0 |

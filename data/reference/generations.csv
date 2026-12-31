@@ -46,3 +46,16 @@ volkswagen-passat,B5,1996,2005,manual
 volkswagen-passat,B6,2005,2010,manual
 volkswagen-passat,B7,2010,2015,manual
 volkswagen-passat,B8,2014,2023,manual
+mercedes-benz-s-class,W126,1979,1991,manual
+mercedes-benz-s-class,W140,1991,1998,manual
+mercedes-benz-s-class,W220,1998,2005,manual
+mercedes-benz-s-class,W221,2005,2013,manual
+mercedes-benz-s-class,W222,2013,2020,manual
+mercedes-benz-s-class,W223,2020,,manual
+mercedes-benz-vito,W638,1996,2003,manual
+mercedes-benz-vito,W639,2003,2014,manual
+mercedes-benz-vito,W447,2014,,manual
+nissan-pathfinder,R50,1995,2004,manual
+nissan-pathfinder,R51,2004,2014,manual
+nissan-sunny,B13,1990,1995,manual
+nissan-sunny,Y10,1990,2000,manual

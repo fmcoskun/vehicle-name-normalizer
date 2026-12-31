@@ -61,6 +61,14 @@ def run(raw: str, matcher: Matcher = MATCHER) -> Match:
         ("Mini Cooper 2014", "Mini", "Cooper"),
         ("KGM Torres 2023", "SsangYong", "Torres"),
         ("Tofaş Doğan 1995", "Tofaş", "Doğan"),
+        # Glass catalogue words do not count against a match
+        ("MERC.SPRINTER 312 SERG.BOM.A.YAN SABT 95-06 SOL GX", "Mercedes-Benz", "Sprinter"),
+        ("VW.TIGUAN SUV ARKA KAPI 16-24 2 DLK SOL Y", "Volkswagen", "Tiguan"),
+        ("OPEL FRONTERA JEEP 5KP. ARKA KAPI 91-98", "Opel", "Frontera"),
+        ("NISSAN URVAN VAN ÖN KAPI 82-85", "Nissan", "Urvan"),
+        ("Great Wall Haval H6 2016", "Haval", "H6"),
+        ("Renault 19 Europa 1998", "Renault", "19"),
+        ("Lotus Europa 1970", "Lotus", "Europa"),
         ("AKİA OTOBÜS ULTRA 2016", "Akia", "Ultra"),
         ("Otokar Sultan midibüs 2010", "Otokar", "Sultan"),
         ("Haval H6 2021", "Haval", "H6"),
@@ -105,6 +113,12 @@ def test_matched(raw: str, make: str, model: str) -> None:
         ("Ford Focus Fiesta 2010", "Ford", "Focus", "also names Fiesta"),
         ("Ford Focus / VW Golf 2010", "Ford", "Focus", "could also be Volkswagen Golf"),
         ("Dacia Dustr 2016", "Dacia", "Duster", "spelling: dustr"),
+        # Glass catalogue names: one part for several vehicles
+        ("CIT.JUMPER/FIAT DUCATO/P.BOXER ÖN KAPI 06- SOL", "Citroën", "Jumper", "also be Fiat"),
+        ("RENAULT TRAFIC/O.VIVARO ARKA CAM 14-", "Renault", "Trafic", "also be Opel Vivaro"),
+        ("PEUGEOT 4007/MITSUBISHI OUTLENDER ÖN CAM 07-", "Peugeot", "4007", "names Mitsubishi"),
+        ("CITROEN VISA C15 ARKA KAPI 80-88", "Citroën", "Visa", "also names C15"),
+        ("OPEL CORSA F/PEU.208 ARKA KAPI 20-", "Opel", "Corsa", "also be Peugeot 208"),
     ],
 )
 def test_review(raw: str, make: str | None, model: str | None, reason: str) -> None:

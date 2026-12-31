@@ -38,20 +38,33 @@ COMMON_WORD_MAKES = frozenset(
     "mini smart ram seat rover mg ds lotus jaguar lincoln dodge tata saab".split()
 )
 
+# Of those, the ones whose word may well appear in a name of another vehicle: "seat cover".
+EVERYDAY_WORD_MAKES = frozenset("mini smart ram seat rover mg ds".split())
+
+# Model names that look like codes: "C15", "XC90", "S500".
+CODE_SHAPES = frozenset({"a99", "aa99", "a999"})
+
+# Makes named together with their parent company, as in "Great Wall Haval H6".
+PARENT_MAKES = {"haval": "great-wall"}
+
 # Body and trim words. Some are also names of old models (Audi Quattro, Toyota Comfort), so
 # they are only taken as the model if there is nothing better.
 TRIM_WORDS = frozenset(
     """active allroad avant break cabrio cabriolet cargo classic combi comfort compact coupe crew
-    custom deluxe electric elegance elegant estate exclusive executive express facelift gt
+    custom deluxe electric elegance elegant estate europa exclusive executive express facelift gt
     hatchback hybrid life limited limousine line new pickup plus premium prestige quattro roadster
     sedan series special spider sport sportback sports standard station style tourer touring trend
     truck turbo van variant wagon""".split()
 )
 
-# Words that say nothing against a match: engines, gearboxes, glass parts, file name endings.
+# Words that say nothing against a match: engines, gearboxes, file name endings, and the
+# glass, body and vehicle-type words of Turkish glass catalogues.
 NEUTRAL_WORDS = TRIM_WORDS | frozenset(
     """arka cam door front glass kapi left on rear right sag sol window windscreen windshield yan
-    bus kamyon kamyonet midibus minibus otobus
+    acilir ant bel belediye bg bom bus bz cami dekor dlk duz gizli gri gx gxg hb isicam jeep
+    kamera kamyon kamyonet kel kelebek kisa komp komple kp lam lastikli mbus midibus minibus mpv
+    oto otobus oyuk oyuklu panoramik rhd rzt sab sabit sabt sase saseli sdn sens sensorlu serg
+    stoplu stw surgu suv temperli termal tir ust ustu uzun yekpare yesil yg ym yy
     automatic benzin bluehdi cdi cdti cng crdi csv dci diesel dizel doc docx dsg ecoboost fsi
     gdi hdi jpeg jpg jtd kasa lpg manual model multijet otomatik pdf petrol png puretech tce tdci
     tdi tfsi tsi vti vtec xdrive xls xlsx""".split()
@@ -189,7 +202,7 @@ class Matcher:
             (r for r in named if r.model), key=lambda r: (-len(r.used), r.model.is_fuzzy)
         )
         if with_model:
-            return self._flag_second_vehicle(with_model)
+            return self._flag_other_model(self._flag_second_vehicle(with_model), tokens)
         if not named or all(r.make_id in COMMON_WORD_MAKES for r in named):
             fuzzy = self._read_fuzzy_make(tokens, extraction)
             if fuzzy:
@@ -253,6 +266,8 @@ class Matcher:
             is_real_name = is_real_name or (
                 "9" in _shape(words) and _shape(words) == _shape(best_words)
             )
+            # "Visa C15": a code-like name next to a word name.
+            is_real_name = is_real_name or (_shape(words) in CODE_SHAPES and best_words.isalpha())
             if hit.id != best.id and not _overlap(hit.span, best.span) and is_real_name:
                 return best, f"also names {self.reference.models[hit.id].name}"
         return best, None
@@ -340,6 +355,32 @@ class Matcher:
                 model = self.reference.models[other.model.id].name
                 return replace(best, ambiguity=f"could also be {make} {model}")
         return best
+
+    def _flag_other_model(self, reading: Reading, tokens: list[str]) -> Reading:
+        """Mark a name that also has a model of another make: "C.Jumper/F.Ducato/P.Boxer"."""
+        if reading.ambiguity:
+            return reading
+        for span, key in _windows(tokens, reading.used):
+            words = {tokens[i] for i in span}
+            if words & NEUTRAL_WORDS:
+                continue
+            other_make = self._makes.get(key, ("",))[0]
+            is_parent = PARENT_MAKES.get(reading.make_id) == other_make
+            if other_make not in ("", reading.make_id, *EVERYDAY_WORD_MAKES) and not is_parent:
+                return replace(reading, ambiguity=f"also names {self._make_name(other_make)}")
+            makes = self._makes_of_model.get(key, set()) - {reading.make_id}
+            is_word = len(key) >= 4 and key.isalpha() and key not in TRIM_WORDS
+            is_code = len(key) >= 3 and _shape(key) in CODE_SHAPES  # "C25", "XC90"
+            if makes and (is_word or is_code):
+                make_id = min(makes)
+                model = self.reference.models[self._models[make_id][key][0]].name
+                make = self.reference.makes[make_id].name
+                more = " or another make" if len(makes) > 1 else ""
+                return replace(reading, ambiguity=f"could also be {make} {model}{more}")
+        return reading
+
+    def _make_name(self, make_id: str) -> str:
+        return self.reference.makes[make_id].name
 
     def _explain_foreign_model(self, reading: Reading, model_only: Reading | None) -> Reading:
         """Say so if the model belongs to another make, as in "Ford Golf"."""

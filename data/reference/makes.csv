@@ -17,7 +17,7 @@ dacia,Dacia,Wikidata,CC0
 alfa-romeo,Alfa Romeo,NHTSA vPIC; Wikidata,US government data; CC0
 aston-martin,Aston Martin,NHTSA vPIC; Wikidata,US government data; CC0
 bentley,Bentley,NHTSA vPIC; Wikidata,US government data; CC0
-citroen,Citroën,Wikidata,CC0
+citroen,Citroën,Wikidata; manual,CC0; MIT
 cupra,Cupra,Wikidata; manual,CC0; MIT
 ds,DS,Wikidata; manual,CC0; MIT
 ferrari,Ferrari,NHTSA vPIC; Wikidata,US government data; CC0
@@ -57,7 +57,7 @@ lexus,Lexus,NHTSA vPIC; Wikidata,US government data; CC0
 mazda,Mazda,NHTSA vPIC; Wikidata,US government data; CC0
 mg,MG,Wikidata; manual,CC0; MIT
 mitsubishi,Mitsubishi,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
-nissan,Nissan,NHTSA vPIC; Wikidata,US government data; CC0
+nissan,Nissan,NHTSA vPIC; Wikidata; manual,US government data; CC0; MIT
 proton,Proton,Wikidata,CC0
 ssangyong,SsangYong,Wikidata,CC0
 subaru,Subaru,NHTSA vPIC; Wikidata,US government data; CC0

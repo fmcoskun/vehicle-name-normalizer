@@ -60,6 +60,10 @@ def run(raw: str) -> Extraction:
         ("Peugeot 2008 13-", 2013, None, "peugeot 2008"),
         ("Golf 1.6- 2014", 2014, 2014, "golf 1.6"),
         ("Golf 206-", None, None, "golf 206"),
+        # Chassis and part codes are not years
+        ("TOYOTA HI-LUX RN-80-85 PICK-UP 89-97", 1989, 1997, "toyota hi lux rn-80-85 pick up"),
+        ("DW-1224-1226 VOYAGER 96-98", 1996, 1998, "dw-1224-1226 voyager"),
+        ("Golf-15-18.jpg", 2015, 2018, "golf jpg"),
         # Numeric model names
         ("Peugeot 3008 2018", 2018, 2018, "peugeot 3008"),
         ("Fiat 500 2012", 2012, 2012, "fiat 500"),
@@ -112,6 +116,14 @@ def test_years(raw: str, year_from: int | None, year_to: int | None, text: str) 
         ("BMW E46/E90", "E46", "bmw e90"),
         ("Mercedes E200", None, "mercedes e200"),
         ("Lincoln MKZ", None, "lincoln mkz"),
+        ("FORD SIERRA MK II 87-93", "Mk2", "ford sierra"),
+        ("FORD FIESTA MK V", "Mk5", "ford fiesta"),
+        ("Mercedes W-220 S Class", "W220", "mercedes s class"),
+        ("MERC.VITO W 638 VAN", "W638", "merc vito van"),
+        ("NISSAN PATHFINDER R 50 JEEP", "R50", "nissan pathfinder jeep"),
+        ("Nissan Sunny B-13", "B13", "nissan sunny"),
+        ("Audi A4 B 8", "B8", "audi a4"),
+        ("Ford Transit T 12", None, "ford transit t 12"),
     ],
 )
 def test_generation(raw: str, generation: str | None, text: str) -> None:
