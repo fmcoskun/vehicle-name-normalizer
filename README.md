@@ -101,7 +101,7 @@ input ─▶ clean ─▶ extract year / generation ─▶ match make ─▶ mat
 | Wikidata | European and other market models | CC0 |
 | `data/reference/aliases.yaml` | Nicknames, abbreviations, local spellings | This repo (MIT) |
 
-Coverage: about 70 makes across Europe, Türkiye, Asia and North America, including commercial vehicles, listed in [`makes_config.yaml`](data/reference/makes_config.yaml). Fifteen of them have hand-checked aliases and generation codes; the rest are built from the sources and improved over time.
+Coverage: about 80 makes across Europe, Türkiye, Asia and North America, including commercial vehicles, buses and a few construction machines, listed in [`makes_config.yaml`](data/reference/makes_config.yaml). Fifteen of them have hand-checked aliases and generation codes; the rest are built from the sources and improved over time.
 
 To rebuild the data after editing `makes_config.yaml`, `aliases.yaml` or `manual.yaml` (needs network; responses are cached in `cache/`):
 

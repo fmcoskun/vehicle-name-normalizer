@@ -35,11 +35,11 @@ COMMON_MAKE_ALONE = 50
 
 # Makes that are also ordinary words or units: "mini fridge", "500 mg", "car seat".
 COMMON_WORD_MAKES = frozenset(
-    "mini smart ram seat rover mg ds lotus jaguar lincoln dodge tata saab".split()
+    "mini smart ram seat rover mg ds lotus jaguar lincoln dodge tata saab man austin".split()
 )
 
 # Of those, the ones whose word may well appear in a name of another vehicle: "seat cover".
-EVERYDAY_WORD_MAKES = frozenset("mini smart ram seat rover mg ds".split())
+EVERYDAY_WORD_MAKES = frozenset("mini smart ram seat rover mg ds man".split())
 
 # Model names that look like codes: "C15", "XC90", "S500".
 CODE_SHAPES = frozenset({"a99", "aa99", "a999"})
@@ -47,14 +47,17 @@ CODE_SHAPES = frozenset({"a99", "aa99", "a999"})
 # Makes named together with their parent company, as in "Great Wall Haval H6".
 PARENT_MAKES = {"haval": "great-wall"}
 
+# Words that say the text is about a vehicle.
+VEHICLE_WORDS = frozenset("bus kamyon kamyonet midibus minibus otobus tir truck".split())
+
 # Body and trim words. Some are also names of old models (Audi Quattro, Toyota Comfort), so
 # they are only taken as the model if there is nothing better.
 TRIM_WORDS = frozenset(
     """active allroad avant break cabrio cabriolet cargo classic combi comfort compact coupe crew
-    custom deluxe electric elegance elegant estate europa exclusive executive express facelift gt
-    hatchback hybrid life limited limousine line new pickup plus premium prestige quattro roadster
-    sedan series special spider sport sportback sports standard station style tourer touring trend
-    truck turbo van variant wagon""".split()
+    custom deluxe electric elegance elegant estate europa exclusive executive express
+    facelift gt hatchback hybrid life limited limousine line maxi new pickup plus premium
+    prestige quattro roadster sedan series special spider sport sportback sports standard
+    station style tourer touring trend truck turbo van variant wagon""".split()
 )
 
 # Words that say nothing against a match: engines, gearboxes, file name endings, and the
@@ -62,9 +65,10 @@ TRIM_WORDS = frozenset(
 NEUTRAL_WORDS = TRIM_WORDS | frozenset(
     """arka cam door front glass kapi left on rear right sag sol window windscreen windshield yan
     acilir ant bel belediye bg bom bus bz cami dekor dlk duz gizli gri gx gxg hb isicam jeep
-    kamera kamyon kamyonet kel kelebek kisa komp komple kp lam lastikli mbus midibus minibus mpv
-    oto otobus oyuk oyuklu panoramik rhd rzt sab sabit sabt sase saseli sdn sens sensorlu serg
-    stoplu stw surgu suv temperli termal tir ust ustu uzun yekpare yesil yg ym yy
+    kamera kamyon kamyonet kel kelebek kepce kisa komp komple koyu kp lam lastikli mbus midibus
+    minibus mpv oto otobus oyuk oyuklu panoramik rhd rzt sab sabit sabt sase saseli sdn sens
+    sensorlu serg srg stoplu stw surgu suv temperli termal tir ust ustu uzun yekpare yesil yg ym
+    yy
     automatic benzin bluehdi cdi cdti cng crdi csv dci diesel dizel doc docx dsg ecoboost fsi
     gdi hdi jpeg jpg jtd kasa lpg manual model multijet otomatik pdf petrol png puretech tce tdci
     tdi tfsi tsi vti vtec xdrive xls xlsx""".split()
@@ -433,7 +437,8 @@ class Matcher:
                 foreign = self.reference.models[reading.foreign.id]
                 owner = self.reference.makes[foreign.make_id].name
                 reasons[-1] = f"{foreign.name} is a {owner} model"
-            if reading.make_id in COMMON_WORD_MAKES:
+            # "MAN otobüs" names a vehicle; "man of steel" does not.
+            if reading.make_id in COMMON_WORD_MAKES and not VEHICLE_WORDS & set(tokens):
                 lost += COMMON_MAKE_ALONE
         elif make and self._is_short(model, tokens) and _distance(make.span, model.span) > 0:
             lost += DISTANT_SHORT_MODEL

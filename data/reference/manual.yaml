@@ -49,6 +49,12 @@ models:
   Rover: ["25", "45", "75", "200", "400", "600", "800"]
   SsangYong: [Rexton, Korando, Korando Sports, Tivoli, Musso, Actyon, Kyron, Rodius, Torres, XLV]
   Lada: [Niva, Vesta, Granta, Kalina, Samara, Largus, Priora, XRAY]
+  MAN: [TGA, TGE, TGL, TGM, TGS, TGX, "Lion's City", "Lion's Coach", "Lion's Intercity", SL 200, SL 202]
+  Setra: [S 215, S 315, S 415, S 416, S 417, S 431, S 515, S 516, S 517, ComfortClass, TopClass, MultiClass]
+  Neoplan: [Cityliner, Skyliner, Tourliner, Starliner, Jetliner, Spaceliner, Centroliner, Euroliner, Transliner]
+  Austin: [Metro, Mini Metro, Maestro, Montego, Allegro, Maxi, Princess, Mini]
+  Hitachi: [Zaxis]
+  Hidromek: [HMK 102B, HMK 102S]
   Lotus: [Elise, Exige, Evora, Emira, Eletre]
 
 # Names from the sources that are not models. Regular expressions, matched anywhere.

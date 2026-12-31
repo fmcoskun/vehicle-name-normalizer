@@ -12,7 +12,7 @@ A model found in both sources lists both. Years come from Wikidata and are often
 
 ## Models per make
 
-Manual only: Akia.
+Manual only: Akia, MAN, Setra, Neoplan, Austin, Hitachi, Hidromek.
 
 | Make | Models | NHTSA vPIC | Wikidata | Manual |
 |---|---:|---:|---:|---:|
@@ -89,3 +89,9 @@ Manual only: Akia.
 | Ram | 14 | 11 | 5 | 0 |
 | Tesla | 10 | 8 | 10 | 0 |
 | Lada | 41 | 0 | 41 | 0 |
+| MAN | 11 | 0 | 0 | 11 |
+| Setra | 12 | 0 | 0 | 12 |
+| Neoplan | 9 | 0 | 0 | 9 |
+| Austin | 8 | 0 | 0 | 8 |
+| Hitachi | 1 | 0 | 0 | 1 |
+| Hidromek | 2 | 0 | 0 | 2 |

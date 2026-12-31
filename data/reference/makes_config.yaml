@@ -84,3 +84,10 @@ tier2:
   - Tesla
   # Other
   - Lada
+  # Buses, trucks and construction machines, from glass catalogues; manual only
+  - MAN
+  - Setra
+  - Neoplan
+  - Austin
+  - Hitachi
+  - Hidromek
